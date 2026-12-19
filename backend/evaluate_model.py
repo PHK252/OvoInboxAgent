@@ -15,6 +15,8 @@ BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"
 
 MODEL_NAME = "qwen3.5-397b"
+# "qwen3.5-397b"
+# "glm-5.3-flash"
 
 INSTRUCTIONS = """
 You are an expert AI talent-management assistant working for

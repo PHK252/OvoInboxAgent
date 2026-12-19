@@ -27,6 +27,11 @@ if not api_key:
 client = Adaption(api_key=api_key)
 
 MODEL_NAME = "qwen3.5-397b"
+# "qwen3.5-397b"
+# "glm-5.3-flash"
+
+# Enable only while testing with emails sent from your own demo account.
+DEMO_MODE = os.getenv("DEMO_MODE", "false").strip().lower() in {"1", "true", "yes", "on"}
 
 
 # --------------------------------------------------
@@ -365,6 +370,23 @@ Return ONLY valid JSON with this exact structure:
 Do not wrap the JSON in Markdown code fences.
 """
 
+    # In demo mode, the test mailbox address is not evidence of sender identity.
+    # Continue evaluating the message content and all other security indicators.
+    if DEMO_MODE:
+        instructions += """
+
+DEMO MODE — SENDER ADDRESS HANDLING:
+- These messages are being delivered through a controlled test Gmail account.
+- Do not classify an email as suspicious or raise its risk level solely because
+  the sender address does not match the brand named in the message.
+- Do not treat the test mailbox's own address as the brand's sender identity.
+- Continue to assess the actual message content, links, requests, claims, and
+  deal terms normally. Requests for passwords, recovery codes, sensitive data,
+  upfront payments, or suspicious actions must still be flagged.
+- This exception applies only to sender-address mismatch; it does not make
+  the sender or the offer verified or trustworthy.
+"""
+
     # 3. Construct the model input.
 
     feedback_context = build_feedback_context(
@@ -547,6 +569,23 @@ Return ONLY valid JSON with this exact structure:
 }
 
 Do not wrap the JSON in Markdown code fences.
+"""
+
+    # In demo mode, the test mailbox address is not evidence of sender identity.
+    # Continue evaluating the message content and all other security indicators.
+    if DEMO_MODE:
+        instructions += """
+
+DEMO MODE — SENDER ADDRESS HANDLING:
+- These messages are being delivered through a controlled test Gmail account.
+- Do not classify an email as suspicious or raise its risk level solely because
+  the sender address does not match the brand named in the message.
+- Do not treat the test mailbox's own address as the brand's sender identity.
+- Continue to assess the actual message content, links, requests, claims, and
+  deal terms normally. Requests for passwords, recovery codes, sensitive data,
+  upfront payments, or suspicious actions must still be flagged.
+- This exception applies only to sender-address mismatch; it does not make
+  the sender or the offer verified or trustworthy.
 """
 
     feedback_context = build_feedback_context(

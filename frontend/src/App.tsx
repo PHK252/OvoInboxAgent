@@ -1,24 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  Archive,
   ArrowUpRight,
-  Bell,
   Check,
-  ChevronDown,
-  FileText,
   Inbox,
   MessageSquareText,
-  MoreHorizontal,
-  Paperclip,
-  Plus,
-  RefreshCw,
   Search,
-  Send,
-  Settings,
   ShieldAlert,
   Sparkles,
-  Star,
-  Users,
 } from "lucide-react";
 import "./App.css";
 
@@ -128,7 +116,7 @@ function formatEmail(email: APIEmail): Email {
       .toUpperCase(),
     brand: email.brand_name ?? sender,
     subject: email.subject,
-    preview: email.body.replace(/\s+/g, " ").slice(0, 90) + "...",
+    preview: email.body.replace(/\s+/g, " ").slice(0, 90) + (email.body.length > 90 ? "…" : ""),
     time: email.received_at
       ? new Date(email.received_at).toLocaleTimeString([], {
           hour: "numeric",
@@ -171,7 +159,6 @@ function App() {
   const [activeView, setActiveView] = useState<"inbox" | "feedback">("inbox");
   const [feedback, setFeedback] = useState<Feedback[]>([]);
   const [feedbackLoading, setFeedbackLoading] = useState(false);
-  const [feedbackRefresh, setFeedbackRefresh] = useState(0);
   const [feedbackError, setFeedbackError] = useState("");
   const [emails, setEmails] = useState<Email[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -250,7 +237,7 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, [activeView, feedbackRefresh]);
+  }, [activeView]);
 
   const selectedEmail = emails.find((email) => email.id === selectedId);
 
@@ -364,19 +351,11 @@ function App() {
         <div className="brand">
           <div className="brand-mark">O</div>
           <span>
-            ovo<span className="brand-light">.</span>
+            OvoInbox<span className="brand-light">.</span>
           </span>
         </div>
 
-        <div className="workspace-label">WORKSPACE</div>
-
-        <button className="workspace-switch">
-          <div className="workspace-avatar">A</div>
-          <span>Alex Morgan</span>
-          <ChevronDown size={15} />
-        </button>
-
-        <div className="nav-section-label">YOUR WORKSPACE</div>
+        <div className="nav-section-label">WORKSPACE</div>
 
         <nav className="main-nav">
           <button
@@ -401,37 +380,8 @@ function App() {
             )}
           </button>
 
-          <button className="nav-item">
-            <Send size={18} />
-            <span>Sent</span>
-          </button>
-
-          <button className="nav-item">
-            <FileText size={18} />
-            <span>Deals</span>
-          </button>
-
-          <button className="nav-item">
-            <Users size={18} />
-            <span>Creators</span>
-          </button>
         </nav>
 
-        <div className="sidebar-bottom">
-          <button className="nav-item">
-            <Settings size={18} />
-            <span>Settings</span>
-          </button>
-
-          <div className="profile-row">
-            <div className="profile-avatar">AM</div>
-            <div className="profile-info">
-              <strong>Alex Morgan</strong>
-              <span>Talent Manager</span>
-            </div>
-            <MoreHorizontal size={18} />
-          </div>
-        </div>
       </aside>
 
       <main className="main-area">
@@ -448,26 +398,6 @@ function App() {
             </p>
           </div>
 
-          <div className="topbar-actions">
-            <button className="icon-button" aria-label="Notifications">
-              <Bell size={18} />
-            </button>
-
-            {activeView === "inbox" ? (
-              <button className="connect-button">
-                <Plus size={16} />
-                Connect inbox
-              </button>
-            ) : (
-              <button
-                className="connect-button"
-                onClick={() => setFeedbackRefresh((value) => value + 1)}
-              >
-                <RefreshCw size={15} />
-                Refresh feedback
-              </button>
-            )}
-          </div>
         </header>
 
         {activeView === "feedback" ? (
@@ -611,9 +541,6 @@ function App() {
                 <span className="message-count">{emails.length}</span>
               </div>
 
-              <button className="icon-button small" aria-label="More options">
-                <MoreHorizontal size={18} />
-              </button>
             </div>
 
             <div className="search-box">
@@ -719,22 +646,12 @@ function App() {
                     <Check size={17} />
                   </button>
 
-                  <button className="icon-button small" title="Archive">
-                    <Archive size={17} />
-                  </button>
-
-                  <button className="icon-button small" title="More">
-                    <MoreHorizontal size={18} />
-                  </button>
                 </div>
               </div>
 
               <div className="email-detail-content">
                 <div className="subject-row">
                   <h2>{selectedEmail.subject}</h2>
-                  <button className="icon-button small">
-                    <Star size={17} />
-                  </button>
                 </div>
 
                 <div className="sender-detail">
@@ -744,7 +661,7 @@ function App() {
 
                   <div className="sender-meta">
                     <strong>{selectedEmail.sender}</strong>
-                    <span>{selectedEmail.brand} · to Alex Morgan</span>
+                    <span>{selectedEmail.brand}</span>
                   </div>
 
                   <span className="detail-time">{selectedEmail.time}</span>
@@ -755,16 +672,6 @@ function App() {
                     <p key={index}>{line || "\u00A0"}</p>
                   ))}
                 </div>
-
-                {selectedEmail.deliverables.length > 0 && (
-                  <div className="attachment-row">
-                    <Paperclip size={15} />
-                    <span>
-                      {selectedEmail.deliverables.length} proposed deliverables
-                    </span>
-                    <ArrowUpRight size={14} />
-                  </div>
-                )}
 
                 <div className="ai-analysis">
                   <div className="ai-card-header">
@@ -807,18 +714,17 @@ function App() {
                   </div>
 
                   <div className="deal-facts">
-                    <div>
+                    <div className="deal-fact budget-fact">
                       <span className="analysis-label">PROPOSED BUDGET</span>
-                      <strong className="budget-value">
-                        {selectedEmail.amount}
-                      </strong>
+                      <strong className="budget-value">{selectedEmail.amount}</strong>
                     </div>
-
-                    <div>
+                    <div className="deal-fact">
+                      <span className="analysis-label">EMAIL TYPE</span>
+                      <strong className="fact-value">{selectedEmail.category}</strong>
+                    </div>
+                    <div className="deal-fact">
                       <span className="analysis-label">RISK LEVEL</span>
-                      <strong
-                        className={`risk-value ${selectedEmail.risk.toLowerCase()}`}
-                      >
+                      <strong className={`risk-value ${selectedEmail.risk.toLowerCase()}`}>
                         {selectedEmail.risk}
                       </strong>
                     </div>
@@ -864,7 +770,7 @@ function App() {
                   </div>
 
                   <div className="contract-section">
-                    <span className="analysis-label">CONTRACT TERMS</span>
+                    <span className="analysis-label">DEAL DETAILS</span>
 
                     <div className="contract-grid">
                       <div>
@@ -1029,4 +935,6 @@ function App() {
 }
 
 export default App;
+
+
 
