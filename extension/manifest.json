@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "OVO Inbox",
+  "version": "0.5.0",
+  "description": "Your AI teammate for creator brand emails.",
+  "permissions": ["activeTab"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "http://localhost:8000/*"
+  ],
+  "action": {
+    "default_title": "OVO Inbox"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

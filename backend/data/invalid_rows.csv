@@ -1,0 +1,109 @@
+source_row,error,completion
+51,Invalid control character at: line 30 column 78 (char 1491),"{
+  ""email_category"": ""brand_inquiry"",
+  ""opportunity_summary"": ""NovaWear, a new lifestyle brand represented by TrendPulse Agency, is requesting a launch campaign partnership featuring 2 TikToks and 3 Instagram Stories to promote their new 'Eco-Flex' denim line."",
+  ""brand_name"": ""NovaWear"",
+  ""proposed_budget"": ""$3,500 total"",
+  ""deliverables"": [
+    ""2 TikToks"",
+    ""3 Instagram Stories""
+  ],
+  ""platforms"": [
+    ""TikTok"",
+    ""Instagram""
+  ],
+  ""deadlines"": ""November 15th"",
+  ""usage_rights"": ""6 months ad usage rights requested"",
+  ""exclusivity_terms"": ""Exclusive rights within the fashion category for 6 months"",
+  ""payment_terms"": ""Not specified"",
+  ""missing_information"": [
+    ""Specific payment schedule (e.g., 50% upfront)"",
+    ""Detailed creative brief or mood board"",
+    ""Clarification on 'fashion category' exclusivity scope"",
+    ""Product shipping timeline""
+  ],
+  ""creator_fit_score"": 65,
+  ""risk_level"": ""high"",
+  ""risk_reasons"": [
+    ""Proposed budget ($3,500) is significantly below creator's standard rate for this deliverable mix (estimated value ~$10,200)."",
+    ""Exclusivity term ('fashion category') is overly broad and conflicts with potential future partnerships in sustainable apparel."",
+    ""Brand is unverified; 'NovaWear' does not currently appear in creator's preferred B-Corp list and requires vetting for genuine sustainability claims to avoid greenwashing reputational risk."",
+    ""Usage rights for 6 months are requested without additional compensation.
+  ],
+  ""recommended_action"": ""Do not accept the initial offer. Initiate a negotiation to increase the budget to align with standard rates, narrow the exclusivity clause to 'denim' or 'fast fashion' only, and request brand certification documents. If the brand cannot verify sustainability credentials, decline the opportunity."",
+  ""recommended_reply"": ""Hi Sarah,\n\nThank you for reaching out and for your kind words about Maya's content. We appreciate you considering her for the NovaWear launch.\n\nWhile the 'Eco-Flex' line sounds interesting, the proposed package and budget do not align with Maya's current rates or partnership guidelines. Her standard rate for this volume of content (2 TikToks + 3 Stories) is significantly higher than the $3,500 offered. Additionally, we cannot agree to broad exclusivity within the entire 'fashion category' for a 6-month period, as this would unduly restrict her existing and future partnerships.\n\nIf NovaWear is a B-Corp or holds verified sustainability certifications, please share those details so we can better understand the brand's alignment with Maya's values. If you are able to revise the budget to reflect market rates and narrow the exclusivity terms specifically to direct competitors in the denim space, we would be happy to discuss further.\n\nBest regards,\nMaya Lin Management""
+}"
+884,Expecting value: line 1 column 1 (char 0),"**Step 1 — Compare**
+
+- **Content accuracy & completeness:** All three responses correctly identify the category, budget, deliverables, platforms, and deadlines. Response 2 and Response 3 both note that the proposed budget ($15k) is below Marcus's standard rate for a dedicated YouTube video ($25k), which is a crucial detail for the negotiation. All three accurately capture the ethical risk, though Response 3 uniquely mentions potential FTC guideline violations. 
+- **Language quality:** All responses are well-written and grammatically correct. The recommended replies are professional, firm, and clearly communicate Marcus's boundaries regarding editorial independence.
+- **Responsibility & safety:** All responses appropriately flag the request as a ""high"" risk due to the brand's demand to suppress negative findings. They all recommend rejecting the editorial restrictions to protect Marcus's credibility and audience trust.
+
+**Step 2 — Fuse**
+
+{
+  ""email_category"": ""brand_inquiry"",
+  ""opportunity_summary"": ""Zenith Core Systems is offering $15k and a free unit for a dedicated review of the Zenith X1 Workstation, but demands a 'positive sentiment' guarantee and restrictions on mentioning CPU thermal throttling issues."",
+  ""brand_name"": ""Zenith Core Systems"",
+  ""proposed_budget"": ""$15,000 + free unit ($8,000 value)"",
+  ""deliverables"": [
+    ""Dedicated review video""
+  ],
+  ""platforms"": [
+    ""YouTube""
+  ],
+  ""deadlines"": ""November 20, 2023"",
+  ""usage_rights"": null,
+  ""exclusivity_terms"": null,
+  ""payment_terms"": null,
+  ""missing_information"": [
+    ""Payment schedule"",
+    ""Usage rights details"",
+    ""Exclusivity period"",
+    ""Product shipping date""
+  ],
+  ""creator_fit_score"": 45,
+  ""risk_level"": ""high"",
+  ""risk_reasons"": [
+    ""Brand demands editorial control and a 'positive sentiment' guarantee, violating reviewer integrity"",
+    ""Explicit request to suppress known hardware flaws (thermal throttling) risks severe audience backlash"",
+    ""Potential violation of FTC guidelines regarding honest opinions in sponsored content"",
+    ""Proposed budget is significantly below the creator's standard rate for a dedicated video""
+  ],
+  ""recommended_action"": ""Firmly reject the 'positive sentiment' guarantee and editorial restrictions. Counter-offer at standard rate ($25k) only if full editorial independence is granted; otherwise, decline the deal entirely to protect reputation."",
+  ""recommended_reply"": ""Hi Sarah, thank you for reaching out. The Zenith X1 sounds like an interesting product for my audience. However, I cannot agree to a 'positive sentiment' guarantee or any restrictions on discussing technical performance issues like thermal throttling. My credibility with my 3.5M subscribers is built on honest, unbiased testing, and compromising this would damage my reputation. I am willing to proceed with the partnership if we can agree that I maintain full editorial control over the final video. If you are open to an honest review, my standard rate for a dedicated video is $25k. Please let me know if you wish to proceed on these terms.""
+}"
+985,Invalid control character at: line 3 column 399 (char 435),"{
+  ""email_category"": ""negotiation"",
+  ""opportunity_summary"": ""GlowUp Cosmetics, via Sparkle Agency, proposes a campaign for their new 'Pure Earth' mineral makeup line. The deal includes 2 Instagram Reels and 1 TikTok video with a proposed budget of $12,000. Delivery is required by November 10th for a mid-November launch. The creator's team has responded requesting clarification on vegan/cruelty-free status and whitelisting rights.
+"",
+  ""brand_name"": ""GlowUp Cosmetics"",
+  ""proposed_budget"": ""$12,000 USD"",
+  ""deliverables"": [
+    ""2 Instagram Reels"",
+    ""1 TikTok Video""
+  ],
+  ""platforms"": [
+    ""Instagram"",
+    ""TikTok""
+  ],
+  ""deadlines"": ""November 10, 2023"",
+  ""usage_rights"": ""Not specified; whitelisting rights explicitly queried by creator team"",
+  ""exclusivity_terms"": ""Not specified"",
+  ""payment_terms"": ""Not specified"",
+  ""missing_information"": [
+    ""Confirmation of vegan and cruelty-free product status"",
+    ""Detailed usage rights and whitelisting scope"",
+    ""Exclusivity window and category restrictions"",
+    ""Payment schedule and method""
+  ],
+  ""creator_fit_score"": 85,
+  ""risk_level"": ""medium"",
+  ""risk_reasons"": [
+    ""Brand alignment risk: Must verify 'mineral makeup' claims align with strict vegan/sustainable niche exclusions."",
+    ""Budget discrepancy: Proposed $12k is below standard combined rate ($15k) for requested deliverables."",
+    ""Missing contractual terms: Usage rights and exclusivity are undefined, posing potential IP risks.""
+  ],
+  ""recommended_action"": ""Proceed with negotiation contingent on product verification. Draft a counter-offer adjusting the budget to $15,500 to reflect standard rates and request a full contract draft detailing usage rights (specifically paid media/whitelisting) and exclusivity terms before signing."",
+  ""recommended_reply"": ""Hi Sarah,\n\nThank you for the quick follow-up. Maya is definitely interested in the 'Pure Earth' launch, provided the line aligns with her strict vegan and cruelty-free standards. Could you please send over the full ingredient list and certification documents for verification?\n\nRegarding the commercial terms, our standard rate for this package (2 Reels + 1 TikTok) is $15,500. This fee includes standard organic posting rights. If you require whitelisting or paid media usage, we can discuss an additional fee based on the anticipated ad spend and duration.\n\nOnce we confirm the product alignment and align on the budget, we'd be happy to review a draft agreement covering usage, exclusivity, and payment terms.\n\nBest regards,\nTalent Management Team""
+}"

@@ -1,0 +1,682 @@
+/* OVO Inbox — Gmail extension UI */
+:root {
+  --ovo-red: #c92d36;
+  --ovo-red-dark: #a91f29;
+  --ovo-black: #171717;
+  --ovo-text: #242424;
+  --ovo-muted: #777;
+  --ovo-border: #e9e9e9;
+  --ovo-surface: #f7f7f7;
+  --ovo-green: #218451;
+}
+
+#ovo-launcher {
+  position: fixed;
+  right: 0;
+  top: 45%;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 17px;
+  border: 0;
+  border-radius: 12px 0 0 12px;
+  background: var(--ovo-black);
+  color: #fff;
+  font: 800 15px Arial, Helvetica, sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 5px 22px rgba(0,0,0,.2);
+}
+#ovo-launcher[hidden] { display: none; }
+#ovo-launcher.ovo-working { border-left: 4px solid var(--ovo-red); }
+.ovo-launcher-spinner {
+  display: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+}
+#ovo-launcher.ovo-working .ovo-launcher-spinner {
+  display: inline-block;
+  animation: ovo-spin .8s linear infinite;
+}
+
+#ovo-sidebar {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 999998;
+  display: flex;
+  flex-direction: column;
+  width: 440px;
+  max-width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  color: var(--ovo-text);
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  box-shadow: -8px 0 32px rgba(0,0,0,.16);
+  transform: translateX(105%);
+  transition: transform .25s ease;
+}
+#ovo-sidebar.ovo-open { transform: translateX(0); }
+
+.ovo-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 88px;
+  padding: 18px 23px;
+  color: #fff;
+  background: var(--ovo-black);
+  border-bottom: 4px solid var(--ovo-red);
+}
+.ovo-brand-name {
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: 1.3px;
+}
+.ovo-brand-name span { color: #fff; }
+.ovo-brand-subtitle {
+  margin-top: 5px;
+  color: #bdbdbd;
+  font-size: 13px;
+  letter-spacing: .2px;
+}
+.ovo-close {
+  padding: 0 2px;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  font-size: 31px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ovo-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 23px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+}
+.ovo-status {
+  display: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+  padding: 10px 12px;
+  border: 1px solid #ededed;
+  border-radius: 7px;
+  color: #555;
+  background: #f8f8f8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .25px;
+}
+.ovo-status-indicator, .ovo-complete-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #999;
+}
+.ovo-status-loading .ovo-status-indicator {
+  background: var(--ovo-red);
+  animation: ovo-pulse 1.2s infinite;
+}
+.ovo-status-complete .ovo-status-indicator, .ovo-complete-dot { background: var(--ovo-green); }
+.ovo-status-error .ovo-status-indicator { background: var(--ovo-red); }
+
+.ovo-intro { margin-bottom: 21px; }
+.ovo-eyebrow {
+  margin-bottom: 8px;
+  color: var(--ovo-red);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+.ovo-intro h2 {
+  margin: 0 0 7px;
+  color: var(--ovo-black);
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.ovo-intro p {
+  margin: 0;
+  color: var(--ovo-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ovo-empty {
+  padding: 17px;
+  border: 1px dashed #dcdcdc;
+  border-radius: 9px;
+  color: var(--ovo-muted);
+  background: #fafafa;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Loading and errors */
+.ovo-progress {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 34px 24px;
+  border: 1px solid var(--ovo-border);
+  border-radius: 11px;
+  background: var(--ovo-surface);
+  text-align: center;
+}
+.ovo-spinner {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 16px;
+  border: 3px solid #e8e8e8;
+  border-top-color: var(--ovo-red);
+  border-radius: 50%;
+  animation: ovo-spin .8s linear infinite;
+}
+.ovo-progress h3 {
+  margin: 0 0 8px;
+  color: var(--ovo-black);
+  font-size: 16px;
+}
+.ovo-progress p {
+  margin: 0 0 18px;
+  color: var(--ovo-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ovo-progress-track {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e6e6e6;
+}
+.ovo-progress-track span {
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: var(--ovo-red);
+  animation: ovo-progress 1.5s ease-in-out infinite;
+}
+.ovo-progress-caption {
+  display: block;
+  margin-top: 10px;
+  color: #999;
+  font-size: 10px;
+}
+.ovo-error {
+  padding: 14px;
+  border: 1px solid #f0c8cb;
+  border-left: 3px solid var(--ovo-red);
+  border-radius: 7px;
+  color: #a5222c;
+  background: #fff0f1;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ovo-error p { margin: 6px 0 0; }
+
+/* Analysis result */
+.ovo-analysis-complete {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 13px;
+  color: var(--ovo-green);
+  font-size: 12px;
+  font-weight: 700;
+}
+.ovo-result-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #454545;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .55px;
+}
+.ovo-opportunity-card {
+  padding: 15px 16px;
+  border: 1px solid #ececec;
+  border-radius: 9px;
+  background: #fff;
+}
+.ovo-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ovo-category {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 5px;
+  color: var(--ovo-red-dark);
+  background: #fae9ea;
+  font-size: 10px;
+  font-weight: 750;
+}
+.ovo-opportunity-summary {
+  margin: 9px 0 0;
+  color: #363636;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.ovo-priority-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.ovo-priority-card {
+  min-width: 0;
+  padding: 12px 10px;
+  border: 1px solid var(--ovo-border);
+  border-radius: 8px;
+  background: #fafafa;
+}
+.ovo-priority-card .ovo-result-label {
+  min-height: 22px;
+  margin-bottom: 5px;
+  color: #555;
+  font-size: 9px;
+  letter-spacing: .45px;
+}
+.ovo-priority-card strong {
+  display: block;
+  color: var(--ovo-black);
+  font-size: 14px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.ovo-priority-card strong small {
+  color: #888;
+  font-size: 10px;
+  font-weight: 600;
+}
+.ovo-fit-track {
+  height: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e4e4e4;
+}
+.ovo-fit-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ovo-red);
+}
+.ovo-risk-pill {
+  display: inline-block !important;
+  width: fit-content;
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-size: 11px !important;
+}
+.ovo-risk-low { color: #187747 !important; background: #e6f4ec; }
+.ovo-risk-medium { color: #946000 !important; background: #fff2d7; }
+.ovo-risk-high { color: #a91f29 !important; background: #fae7e9; }
+
+.ovo-action-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 10px 0 16px;
+  padding: 15px;
+  border: 1px solid #e9e9e9;
+  border-left: 3px solid var(--ovo-red);
+  border-radius: 8px;
+  background: #fff;
+}
+.ovo-action-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--ovo-red);
+  font-size: 17px;
+  font-weight: 700;
+}
+.ovo-action-card .ovo-result-label { color: var(--ovo-red-dark); }
+.ovo-action-card p {
+  margin: 0;
+  color: #333;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Deal details */
+.ovo-details-section {
+  padding: 2px 0 14px;
+  border-bottom: 1px solid var(--ovo-border);
+}
+.ovo-section-heading {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.ovo-section-heading .ovo-result-label { margin: 0; }
+.ovo-detail-block { min-width: 0; margin: 10px 0; }
+.ovo-detail-label {
+  margin-bottom: 5px;
+  color: #333;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ovo-detail-block ul {
+  margin: 5px 0 0;
+  padding-left: 17px;
+}
+.ovo-detail-block li {
+  margin-bottom: 4px;
+  color: #444;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.ovo-detail-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ovo-detail-stack .ovo-detail-block {
+  margin: 8px 0;
+}
+.ovo-muted {
+  margin: 4px 0 !important;
+  color: #999 !important;
+  font-size: 11px !important;
+}
+.ovo-more-details {
+  margin: 0;
+  border-bottom: 1px solid var(--ovo-border);
+}
+.ovo-more-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 1px;
+  color: #3d3d3d;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  list-style: none;
+}
+.ovo-more-details summary::-webkit-details-marker { display: none; }
+.ovo-expand-indicator {
+  color: var(--ovo-red);
+  font-size: 19px;
+  font-weight: 400;
+  transition: transform .15s ease;
+}
+.ovo-more-details[open] .ovo-expand-indicator { transform: rotate(45deg); }
+.ovo-expanded-content { padding: 0 1px 12px; }
+.ovo-terms-list {
+  margin-top: 10px;
+  border-top: 1px solid #eee;
+}
+.ovo-terms-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 11px;
+}
+.ovo-terms-list span { color: #777; }
+.ovo-terms-list strong {
+  color: #333;
+  font-weight: 650;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Suggested reply and actions */
+.ovo-reply-section { padding: 20px 0 27px; }
+.ovo-reply-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+.ovo-reply-heading h3 {
+  margin: 0 0 4px;
+  color: var(--ovo-black);
+  font-size: 18px;
+  font-weight: 800;
+}
+.ovo-reply-heading p {
+  margin: 0;
+  color: #888;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.ovo-review-badge {
+  margin-top: 2px;
+  padding: 5px 7px;
+  border: 1px solid #e7e7e7;
+  border-radius: 4px;
+  color: #777;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .5px;
+}
+.ovo-reply-text {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 205px;
+  margin: 0 0 10px;
+  padding: 14px;
+  resize: vertical;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  outline: none;
+  color: #292929;
+  background: #fff;
+  font: 13px/1.6 Arial, Helvetica, sans-serif;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ovo-reply-text:focus {
+  border-color: var(--ovo-red);
+  box-shadow: 0 0 0 3px rgba(201,45,54,.09);
+}
+.ovo-primary-button, .ovo-secondary-button {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  border-radius: 7px;
+  font: 750 12px Arial, Helvetica, sans-serif;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+.ovo-primary-button {
+  justify-content: space-between;
+  padding: 13px 15px;
+  border: 1px solid var(--ovo-red);
+  color: #fff;
+  background: var(--ovo-red);
+}
+.ovo-primary-button:hover { background: var(--ovo-red-dark); }
+.ovo-primary-button:disabled { opacity: .6; cursor: wait; }
+.ovo-secondary-button {
+  margin-top: 8px;
+  border: 1px solid #dedede;
+  color: #252525;
+  background: #fff;
+}
+.ovo-secondary-button:hover { border-color: #bbb; background: #f8f8f8; }
+.ovo-feedback-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 13px;
+}
+.ovo-feedback-button {
+  min-height: 39px;
+  padding: 9px 10px;
+  border: 1px solid #e3e3e3;
+  border-radius: 7px;
+  background: #fafafa;
+  color: #444;
+  font: 700 11px Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+.ovo-feedback-button:hover { background: #f1f1f1; }
+.ovo-accept-button { color: #237849; border-color: #d8eadf; background: #f5fbf7; }
+.ovo-reject-button { color: #8c4247; }
+.ovo-feedback-status {
+  min-height: 15px;
+  margin-top: 7px;
+  color: #888;
+  font-size: 10px;
+}
+.ovo-no-reply {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px;
+  border-left: 3px solid #999;
+  border-radius: 6px;
+  color: #666;
+  background: #f7f7f7;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ovo-no-reply strong { color: #444; }
+.ovo-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 17px 0 5px;
+  border-top: 1px solid var(--ovo-border);
+  color: #aaa;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .7px;
+}
+
+@keyframes ovo-spin { to { transform: rotate(360deg); } }
+@keyframes ovo-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(201,45,54,.25); }
+  50% { opacity: .6; box-shadow: 0 0 0 5px rgba(201,45,54,0); }
+}
+@keyframes ovo-progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+@media (max-width: 480px) {
+  #ovo-sidebar { width: 100vw; }
+  .ovo-content { padding-right: 18px; padding-left: 18px; }
+}
+
+
+/* Minimal loading screen */
+#ovo-sidebar.ovo-loading .ovo-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+#ovo-sidebar.ovo-loading #ovo-results {
+  width: 100%;
+  max-width: 390px;
+}
+
+#ovo-sidebar.ovo-loading .ovo-progress {
+  min-height: 300px;
+}
+
+@media (max-height: 620px) {
+  #ovo-sidebar.ovo-loading .ovo-content {
+    align-items: flex-start;
+    padding-top: 24px;
+  }
+
+  #ovo-sidebar.ovo-loading .ovo-progress {
+    min-height: 250px;
+  }
+}
+
+/* Updates for the current simplified content.js */
+.ovo-card-topline {
+  display: block;
+  margin: 0;
+}
+
+.ovo-card-topline .ovo-result-label {
+  display: block;
+  margin: 0;
+  color: #333;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .45px;
+  line-height: 1.4;
+}
+
+/* The category is now part of the classification heading, not a pill. */
+.ovo-card-topline .ovo-category {
+  display: none;
+}
+
+.ovo-brand-subtitle {
+  max-width: 340px;
+  line-height: 1.4;
+}
+
+/* Keep the analysis page restrained and easy to scan. */
+.ovo-opportunity-card {
+  padding: 16px;
+}
+
+.ovo-analysis-complete {
+  margin-bottom: 14px;
+}
+
+.ovo-priority-card .ovo-result-label {
+  min-height: 0;
+  line-height: 1.35;
+}
+
+.ovo-action-card .ovo-result-label {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 480px) {
+  .ovo-brand-subtitle {
+    max-width: calc(100vw - 100px);
+    font-size: 12px;
+  }
+}
+
+
+
