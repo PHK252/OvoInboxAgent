@@ -218,7 +218,7 @@
       <section class="ovo-opportunity-card">
         <div class="ovo-card-topline">
             <span class="ovo-result-label">
-                EMAIL CLASSIFICATION:
+                EMAIL CLASSIFICATION: ${escapeHtml(analysis.email_category || "Not classified")}
             </span>
         </div>
         <p class="ovo-opportunity-summary">${escapeHtml(analysis.opportunity_summary || "No opportunity summary available.")}</p>
