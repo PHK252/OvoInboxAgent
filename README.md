@@ -1,14 +1,16 @@
-# OVO Inbox
+# OVO Inbox: An AI teammate created for OVO hack 48
 
-**An AI teammate that helps creator managers evaluate brand deals and respond to opportunities directly from their inbox.**
+## A short summary
+The goal of this project was to build an AI teammate capable of classifying an incoming brand email, extracting deal details and drafting a reply. The progress thus far is a chrome extension that allows an agent to analyze brand emails with a sidebar in gmail. The user can provide feedback on the suggested reply which is saved in a separate dashboard (not currently used for training). The best examples of the model output can be found in the data folder in the "evaluation_results.jsonl" file. ChatGPT was used for coding assistance throughout and I tuned areas like the frontend UI and prompt to obtain the best results I could. Specific implementation details can be seen below. 
 
-OVO Inbox analyzes incoming brand emails, extracts deal terms, evaluates creator fit and potential risks, and drafts contextual replies. It helps creator managers move from reading an email to making an informed deal decision in minutes.
+## Screenshots
 
-## The Problem
+Gmail Screenshots:
+<img width="1267" height="756" alt="ovoinboxgeneral" src="https://github.com/user-attachments/assets/d0d995c6-da84-421e-8a8b-f2c39338fc82" />
+<img width="424" height="729" alt="details1" src="https://github.com/user-attachments/assets/9c5b2f0f-e219-4ba3-a66c-bf3de10e7272" />
 
-Creator managers receive a constant stream of brand partnership emails. Each opportunity requires manually reviewing the conversation, extracting commercial terms, checking whether the deal fits the creator, identifying unfavorable conditions, and writing a response.
-
-OVO Inbox automates this workflow while keeping the manager in control of the final decision.
+Feedback Dashboard:
+<img width="1477" height="759" alt="feedback" src="https://github.com/user-attachments/assets/7181429e-155f-4907-9242-339bfe2ca621" />
 
 ## Features
 
@@ -135,7 +137,9 @@ The OVO Inbox sidebar should now be available in Gmail.
 
 ## Example Use Cases
 
-The sample dataset includes several types of brand correspondence:
+The sample dataset was generated with the Adaption app (with 1000 row) and it is available in the data folder. It can be tested with evaluate_dataset.py. 
+
+The data includes several types of brand correspondence:
 
 - **New opportunity:** Evaluate a sponsorship offer and extract its proposed budget and deliverables.
 - **Negotiation:** Identify terms that need clarification or negotiation before accepting.
@@ -154,31 +158,42 @@ OvoInboxAgent/
 │   │   ├── schemas.py
 │   │   ├── database.py
 │   │   └── seed.py
+│   ├── data/
+│   ├── tests/
+│   ├── .env.example
 │   ├── requirements.txt
-│   └── .env.example
+│   ├── evaluate_model.py
+│   ├── split_dataset.py
+│   ├── test_adaption.py
+│   └── validate_dataset.py
+│
+├── extension/
+│   ├── background.js
+│   ├── content.js
+│   ├── content.css
+│   ├── manifest.json
+│   ├── popup.html
+│   ├── popup.js
+│   └── popup.css
+│
 ├── frontend/
+│   ├── public/
 │   ├── src/
 │   │   ├── App.tsx
 │   │   ├── App.css
 │   │   └── index.css
-│   └── package.json
-└── extension/
-    ├── manifest.json
-    ├── background.js
-    ├── content.js
-    ├── content.css
-    ├── popup.html
-    ├── popup.js
-    └── popup.css
+│   ├── index.html
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── vite.config.ts
+│
+├── .gitattributes
+├── .gitignore
+└── README.md
 ```
 
 ## Future Improvements
 
-- Learn from manager feedback to improve recommendations.
-- Support multiple creator profiles and personalized deal preferences.
-- Integrate directly with creator management platforms.
-- Improve deal benchmarking using historical partnership data.
-
----
-
-Built for OVO Hack 48.
+- It could be a good idea to use user feedback along with corrected model responses to prepare a dataset that can be used to fine tune a model for this task. 
+- Add support for multiple different creators so that the model can give more personalized recommendations. 
+- The prompt needs to be tuned a lot more to get better results and reduce response times (it currently takes a few minutes to generate a response). Using a lightweight model might improve efficiency here as well. 
