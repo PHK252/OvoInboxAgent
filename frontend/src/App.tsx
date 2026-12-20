@@ -484,7 +484,7 @@ function App() {
                         <div className="feedback-record-top">
                           <div className="feedback-record-title">
                             <h3>{item.subject}</h3>
-                            <span>{item.sender_email || "Sender not recorded"}</span>
+                            <span>{"Sender not recorded"}</span>
                           </div>
                           <span className={`feedback-action ${item.action}`}>
                             {item.action}
